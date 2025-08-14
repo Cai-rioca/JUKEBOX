@@ -1,0 +1,294 @@
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(120deg, #f9d29d, #f3a683);
+      font-family: 'Poppins', sans-serif;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      display: flex;
+      gap: 20px;
+    }
+
+    .music-player {
+      width: 350px;
+      background: white;
+      padding: 20px 20px 30px 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      text-align: center;
+    }
+
+    .artwork-container {
+      width: 170px;
+      height: 170px;
+      margin: 0 auto 15px;
+      padding: 10px;
+    }
+
+    .logo-gif {
+      width: 150px;
+      height: 150px;
+      border-radius: 20px;
+      object-fit: cover;
+      box-shadow:
+        0 0 0 3px #ffffff,
+        0 0 0 5px #9b59b6,
+        0 4px 20px rgba(0, 0, 0, 0.2);
+      margin-bottom: 15px;
+      transition: transform 0.3s ease;
+    }
+
+    .logo-gif.playing {
+      transform: scale(1.1);
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 15px 0;
+    }
+
+    .controls button {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      margin: 0 10px;
+      font-size: 1.8rem;
+      color: #333;
+      transition: color 0.2s;
+    }
+
+    .controls button:hover {
+      color: #ff5500;
+    }
+
+    .progress-container {
+      background: #ddd;
+      width: calc(100% - 40px);
+      margin: 0 auto 10px auto;
+      height: 6px;
+      cursor: pointer;
+      border-radius: 3px;
+      position: relative; /* Adicionado para posicionar o thumb */
+    }
+
+    #progress {
+      background: #ff9900;
+      width: 0;
+      height: 100%;
+      border-radius: 3px;
+    }
+
+    /* Estilo para o cabeçote (thumb) */
+    #progress-thumb {
+      width: 16px;
+      height: 16px;
+      background: #ff5500; /* Cor do thumb */
+      border-radius: 50%;
+      position: absolute;
+      top: 50%;
+      left: 0; /* Posição inicial */
+      transform: translate(-50%, -50%); /* Centraliza o thumb */
+      cursor: grab; /* Cursor para indicar que pode ser arrastado */
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      transition: transform 0.1s ease; /* Transição suave para o hover */
+    }
+
+    #progress-thumb:active {
+        cursor: grabbing; /* Cursor quando está sendo arrastado */
+    }
+
+    .track-info {
+      margin-top: 5px;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    iframe {
+      display: none;
+    }
+
+    .playlist {
+      width: 180px;
+      max-height: 400px;
+      overflow-y: scroll;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      padding: 10px;
+    }
+
+    .playlist::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+    }
+
+    .playlist {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .track-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border-radius: 10px;
+      padding: 5px;
+    }
+
+    .track-item:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      background: #fff;
+    }
+
+    .track-thumb {
+      width: 120px;
+      height: 120px;
+      border-radius: 10px;
+      object-fit: cover;
+      margin-bottom: 5px;
+    }
+
+    .track-title {
+      font-size: 0.8rem;
+      text-align: center;
+      color: #333;
+    }
+
+    .volume-control {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 10px;
+      gap: 10px;
+    }
+
+    .volume-control i {
+      color: #666;
+      font-size: 1rem;
+    }
+
+    .volume-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 150px;
+      height: 4px;
+      border-radius: 2px;
+      background: #ddd;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .volume-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ff5500;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease;
+    }
+
+    .volume-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    .volume-slider::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ff5500;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease;
+    }
+
+    .volume-slider::-moz-range-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    .volume-slider::-moz-range-track {
+      background: #ddd;
+      height: 4px;
+      border-radius: 2px;
+    }
+  
+
+
+/* ==== MENU LATERAL ==== */
+.sidebar-menu {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  z-index: 9999;
+}
+
+.menu-toggle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f3a683, #f9d29d);
+  color: white;
+  font-size: 26px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease;
+}
+
+.menu-toggle:hover {
+  transform: scale(1.1);
+}
+
+.menu-bar {
+  display: none;
+  flex-direction: column;
+  margin-top: 10px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 15px;
+  padding: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  animation: slideIn 0.3s ease forwards;
+}
+
+.menu-btn {
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-size: 16px;
+  color: #333;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.menu-btn:hover {
+  background: #ffe0c7;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.menu-logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
